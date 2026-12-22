@@ -43,6 +43,8 @@
 - Android Interview Questions for Freshers to 6 Years of Experience (ChatGPT)
 - Kotlin Interview Questions for Freshers to 6 Years of Experience (ChatGPT)
 - Jetpack Compose Interview Questions from Fresher to 6 Years of Experience (ChatGPT)
+- Scenario-based questions based on experience (ChatGPT)
+- Questions from Resume (ChatGPT)
  
 
 ## OOPS  
