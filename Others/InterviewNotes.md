@@ -1,42 +1,49 @@
-## During Practicing Again
+## During Practice Again
 - Dependency injection
 - Coroutine
 - Retrofit
 - Security
-- Memory Managerment
+- Memory Management
 - Profiler
 - Repository Pattern
+- RecyclerView
 
 --- 
 
 1. Study Plan for Kotlin, Android, and Related Topics
 
-- 100 top-quality Kotlin Interview Questions for 1 Year of Experience with answer
-- 100 top-quality Kotlin Interview Questions for 2 Years of Experience with an answer
-- 100 top-quality Kotlin Interview Questions for 3 Years of Experience with answer
-- 100 top-quality Kotlin Interview Questions for 4 Years of Experience with answer
-- 100 top-quality Kotlin Interview Questions for 5 Years of Experience with answer
+- 100 top-quality Kotlin Interview Questions for 1 Year of Experience with answers
+- 100 top-quality Kotlin Interview Questions for 2 Years of Experience with answers
+- 100 top-quality Kotlin Interview Questions for 3 Years of Experience with answers
+- 100 top-quality Kotlin Interview Questions for 4 Years of Experience with answers
+- 100 top-quality Kotlin Interview Questions for 5 Years of Experience with answers
+- 100 top-quality Kotlin Interview Questions for 6 Years of Experience with answers
 
 ---
 
-- 100 top-quality Kotlin Oops Interview Questions for 1 Year of Experience with answer
-- 100 top-quality Kotlin Oops Interview Questions for 2 Years of Experience with answer
-- 100 top-quality Kotlin Oops Interview Questions for 3 Years of Experience with answer
-- 100 top-quality Kotlin Oops Interview Questions for 4 Years of Experience with answer
-- 100 top-quality Kotlin Oops Interview Questions for 5 Years of Experience with answer
+- 100 top-quality Kotlin Oops Interview Questions for 1 Year of Experience with answers
+- 100 top-quality Kotlin Oops Interview Questions for 2 Years of Experience with answers
+- 100 top-quality Kotlin Oops Interview Questions for 3 Years of Experience with answers
+- 100 top-quality Kotlin Oops Interview Questions for 4 Years of Experience with answers
+- 100 top-quality Kotlin Oops Interview Questions for 5 Years of Experience with answers
+- 100 top-quality Kotlin Oops Interview Questions for 6 Years of Experience with answers
+
 
 ---
 
-- 100 top-quality Android Interview Questions for 1 Year of Experience with answer
-- 100 top-quality Android Interview Questions for 2 Years of Experience with answer
-- 100 top-quality Android Interview Questions for 3 Years of Experience with answer
-- 100 top-quality Android Interview Questions for 4 Years of Experience with answer
-- 100 top-quality Android Interview Questions for 5 Years of Experience with answer
+- 100 top-quality Android Interview Questions for 1 Year of Experience with answers
+- 100 top-quality Android Interview Questions for 2 Years of Experience with answers
+- 100 top-quality Android Interview Questions for 3 Years of Experience with answers
+- 100 top-quality Android Interview Questions for 4 Years of Experience with answers
+- 100 top-quality Android Interview Questions for 5 Years of Experience with answers
+- 100 top-quality Android Interview Questions for 6 Years of Experience with answers
 
 ---
-- Android Interview Question From Fresher to 4 Years of Experience (ChatGPT)
-- Kotlin Interview Question from Fresher to 4 Years of Experience (ChatGPT)
-
+- Oops Interview Questions from Fresher to 6 Years of Experience (ChatGPT)
+- Android Interview Questions for Freshers to 6 Years of Experience (ChatGPT)
+- Kotlin Interview Questions for Freshers to 6 Years of Experience (ChatGPT)
+- Jetpack Compose Interview Questions from Fresher to 6 Years of Experience (ChatGPT)
+ 
 
 ## OOPS  
 - Pillers  
@@ -87,8 +94,8 @@
 - ViewModel  
 - LiveData  
 - Dependency Injection (Hilt)  
-- Work Manager  
-- JobSchedular  
+- WorkManager  
+- JobScheduler  
 - Handler  
 - Looper  
 - HandlerThread  
@@ -99,7 +106,8 @@
 - Memory Management  
 - Optimization  
 - Security  
-- Performance  
+- Performance
+- Android Documentation
 
 
 ## Architectures  
@@ -114,7 +122,7 @@
 - Behavioral Design Pattern  
 - Repository Pattern  
 - Observer Pattern  
-- Singleton pattern  
+- Singleton Pattern  
 
 
 Networking 
@@ -127,11 +135,11 @@ Networking
 ## Testing  
 - Junit  
 - Instrument  
-- Moskito  
+- Mockito  
 
 
 ## Other Imp  
-- Solid Principle  
+- SOLID Principle  
 - Mohit Website  
 - DSL  
 - Git  
@@ -139,22 +147,22 @@ Networking
 
 
 ## Problems  
-- Implement content provider in jetpack compose (take contacts)  
-- Implement work manager in jetpack compose  
-- Generate a Number from Service every 5 sec and display it to the user via Broadcast receiver
-- Implement view-binding (XML)  
+- Implement a content provider in Jetpack Compose (take contacts)  
+- Implement WorkManager in Jetpack Compose  
+- Generate a Number from a service every 5 sec and display it to the user via Broadcast receiver
+- Implement view binding (XML)  
 - Shekhar's Question on Matrix  
 
 
 ## Questions  
-- Does databinding need live data?  
+- Does databinding need LiveData?  
 - What is heap memory?  
 - Strong Ref, Weak Ref, Soft Ref in Memory?  
 - What is a collection?
 - Explain Object-oriented programming
 - Explain Design principles
 - Reverse a string
-- Given array contains nums from  1 to n find missing no  
+- Given an array containing nums from  1 to n, find the missing no  
 
 
 ## TODO  
