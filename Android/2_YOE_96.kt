@@ -1,50 +1,51 @@
-1. What is the Android Architecture Component Library? List some of its main components.
--> It is set of libraries classes and function from which developer can create app easly and effectivly
--> Main Component: ViewMode, LiveData, Room, Paging, Fragment Component, WorkManager
+1. What is the Android Architecture Components Library? List some of its main components.
+-> It is a set of libraries, classes, and functions with which a developer can create an app easily and effectively
+-> Main Components: ViewModel, LiveData, Room, Paging, Fragment Component, WorkManager
 
 
 2. Explain the role of ViewModel in MVVM architecture.
 -> View <--> ViewModel <--> Model
 
+
 3. How do LiveData and MutableLiveData differ?
 -> LiveData is read/Immutable only class
--> MutableLive data is mutable in nature
--> LiveData is abstract class and MutableLiveData is child class of LiveData class
+-> MutableLiveData is mutable in nature
+-> LiveData is an abstract class, and MutableLiveData is a child class of the LiveData class
 
 
 4. Why and when should you use a Repository pattern in Android?
--> When we have to take data from different data source then we can use Repository Pattern
+-> When we have to take data from different data sources, then we can use the Repository Pattern
 
 
 5. What are Android WorkManager and its primary use cases?
--> WorkManager is schedule and manage different task in background
--> WorkManager gurantee will execute task in background
+-> WorkManager schedules and manages different tasks in the background
+-> WorkManager guarantees that tasks will execute in the background
 -> OneTimeWorkRequest, PeriodicWorkRequest | constraints | data send received from WM | Retrurn success and fail result
 
 
 6. Describe the difference between onCreate() and onStart() in an Activity.
--> onCreate(): When activity created for first time
--> onStart(): WHen Activity about to visible
+-> onCreate(): When the activity is created for the first time
+-> onStart(): When the Activity is about to become visible
 
 
 7. What is the role of ViewBinding and how is it different from findViewById()
--> ViewBinding and findViewById both are use to access views 
--> ViewBinding generates binding class so have direct access to views
+-> ViewBinding and findViewById are both used to access views 
+-> ViewBinding generates a binding class so you have direct access to views
 
 
 8. What is the purpose of DataBinding and how is it different from ViewBinding?
--> DataBinding use to bind UI Component directly with data source
--> DataBinding allow two way binding, change in object will reflect in UI
--> ViewBinding generate classes which direct access to views in layout
+-> DataBinding is used to bind UI Components directly to a data source
+-> DataBinding allows two-way binding; changes in the object will be reflected in the UI
+-> ViewBinding generates classes that provide direct access to views in the layout
 
 
 9. Explain Coroutines in the context of Android.
--> explain coroutines 
+-> Explain coroutines 
 
 
 10. What is an Android Service and how would you start it?
--> Service is core component in android
--> Service use to run long running task at background without user interface
+-> A Service is a core component in Android
+-> A Service is used to run long-running tasks in the background without a user interface
 -> It uses startService() methid to start
 
 
@@ -67,34 +68,34 @@ Activity, Fragment, and Lifecycle
 
 
 14. Explain the role of onSaveInstanceState() and onRestoreInstanceState().
--> onSaveInstanceState: save state before activity destroy (called before destroy)
--> onRestoreInstanceState: when newly activity recreated (called after recreated)
+-> onSaveInstanceState: save state before the activity is destroyed (called before destroy)
+-> onRestoreInstanceState: when the activity is newly recreated (called after recreation)
 
 
 15. What is the purpose of the FragmentManager?
--> Which manage lifecycle of fragment
--> manage backstack of fragment
--> Manage creation, change and destroy fragment
+-> Which manages the lifecycle of fragments
+-> Manages the back stack of fragments
+-> Manages creation, change, and destruction of fragments
 
 
 16. How do you pass data between two Fragments?
--> By Using Interface
--> By SafeArgs in Navigation component
--> By Shared ViewModel
+-> By using an interface
+-> By SafeArgs in the Navigation component
+-> By a Shared ViewModel
 
 
 17. When would you use startActivityForResult() and what alternatives are available in modern Android?
--> We starting activity for getting the result
--> When we want data/result back from lauched activity then we will use startActivityForResult
--> registerForActivityResult() using now a days behalf of deprecated startActivityForResult
+-> We start an activity to get the result
+-> When we want data/result back from a launched activity, then we will use startActivityForResult
+-> registerForActivityResult() is now used in place of the deprecated startActivityForResult
 
 
 18. What is the ViewModel’s role in maintaining UI-related data?
--> ViewModel survive config changes and retain ui related data even activity destroy
+-> ViewModel survives config changes and retain ui related data even activity destroy
 
 
 19. How would you manage the back stack of Fragments in an Activity?
--> When Fragment added , remove, change it maintain its entries in frament backstack
+-> When a Fragment is added, removed, or changed, maintain its entries in the fragment back stack
 -> we use addToBackStack(), popupBackStack(), methods to work with fragment backstack
 
 
@@ -106,64 +107,64 @@ UI Design and Layouts
 ======================
 
 21. What is ConstraintLayout, and why would you prefer it over LinearLayout or RelativeLayout?
--> ConstraintLayout: allow to declare complex layout without nesting them, improve performance and take less memory | Auto resize for large sceeen
--> Linear and RelativeLayout 
+-> ConstraintLayout: allows you to declare complex layouts without nesting them, improves performance and uses less memory | Auto-resize for large screens
+-> LinearLayout and RelativeLayout 
 
 
 22. How would you optimize UI performance in a complex layout?
--> reduce nested declaration of layout, 
--> Rich use of ConstraintLayout for complex ui and flexible for layout
+-> reduce nested declarations of layouts 
+-> Rich use of ConstraintLayout for complex ui and flexibility for layout
 
 
 23. Describe the RecyclerView and how it differs from ListView.
--> RecyclerView is advance listView in android
--> RecyclerView uses adapter for defining complex ui and define multiple layout of single item
--> RecyclerView allow to declare custom layout which easily inflated and set data to ui item
+-> RecyclerView is an advanced ListView in Android
+-> RecyclerView uses an adapter for defining complex ui and defining multiple layouts for a single item
+-> RecyclerView allows you to declare a custom layout which is easily inflated and set data to ui item
 -? Custom Animation | Flexible Layout
 
 
 24. What are ViewHolders in RecyclerView, and why are they essential?
--> IT use to hold refrances to views in recycler Item
--> They improve performance by avoiding repeat view lookup 
+-> They are used to hold references to views in a RecyclerView item
+-> They improve performance by avoiding repeated view lookups 
 
 
 25. What is DiffUtil, and when should you use it in RecyclerView?
--> DiffUtils is data class which checks differance between two data set and and update only item which changed
--> DiffUtils is data class which use in recyclerView for updateing only data item if its equivalant data has been changed
+-> DiffUtil is a data class which checks the difference between two data sets and updates only the item which changed
+-> DiffUtil is a data class which is used in RecyclerView for updating only the data item if its equivalent data has been changed
 
 
 26. What is a Custom View, and when should you create one?
--> CustomView is such view which does not come with android package, we need to create externally based on business requirements
--> CustomView can be create by extending view class and by overriding onDraw method
+-> A CustomView is a view that does not come with the Android package; we need to create it externally based on business requirements
+-> A CustomView can be created by extending the View class and by overriding the onDraw method
 
 
 27. Explain how Adapter classes work in Android.
--> Adapter is intermediator between data and viwe layout, 
--> Adapter bind data to view
+-> An Adapter is an intermediary between data and the view layout 
+-> An adapter binds data to the view
 
 
 28. What is the role of the CoordinatorLayout?
--> CoordinateLayout is layout which manage behaviour of its childs
--> You also can customized behaviour of child views of coordinateLayout
--> It use for animating view, manage interaction between views for showing and hiding
--> It also use for animation purpose, 
--> When Complex UI elements wants to coordinate between each other then CoordinateLayout is used
+-> CoordinatorLayout is a layout which manages the behaviour of its children
+-> You can also customize the behaviour of child views of CoordinatorLayout
+-> It is used for animating views and managing interaction between views for showing and hiding
+-> It is also used for animation purposes 
+-> When Complex UI elements want to coordinate with each other, then CoordinatorLayout is used
 
 
 29. What are Drawables, and how would you work with them programmatically?
--> Drawable is resource like image, vector, svg icon, shape
--> you can use drawable file statically and programmitically by setting icon, image to imageView, setting background
+-> A Drawable is a resource like an image, vector, SVG icon, or shape
+-> You can use a drawable file statically and programmatically by setting the icon or image of an ImageView, or setting the background
 
 
 30. How do you support multiple screen sizes and densities in Android?
--> use resource qualifier (res/layout-mdpi, res/layout-hdpi, res/layout-xdpi)
+-> Use resource qualifiers (res/layout-mdpi, res/layout-hdpi, res/layout-xdpi)
 
 
 Networking and APIs
 
 31. How would you make a network request using Retrofit?
 -> Add Dependecy > Sync
--> Declare Methods in interface
+-> Declare Methods in an interface
 -> Declare Retrofit Object
 
 Interface
@@ -173,30 +174,31 @@ enque()
 
 
 32. What is OkHttp and why is it often used with Retrofit?
--> It is HTTP client which support HTTP, HTTP2 and Websocket
--> It is use to handle network request
--> It work on worker thread so main thread remain responsive
--> we can use interceptor, authentication, logging as well
+-> It is an HTTP client which supports HTTP, HTTP2 and WebSocket
+-> It is used to handle network requests
+-> It works on a worker thread so the main thread remains responsive
+-> We can use interceptors, authentication, logging as well
 
 
 33. Explain how you would manage background tasks and network calls using Kotlin Coroutines.
--> Kotlin Coroutine provides different Dispatchers such as Main, IO, Default, Unconfied,
--> Dispatcher.IO use for network related operation any background task,
+-> Kotlin Coroutines provide different Dispatchers such as Main, IO, Default, Unconfined
+-> Dispatcher.IO is used for network-related operations and any background task,
 
 
 34. What are some strategies to handle slow network connections in Android apps?
 -> Show Loader, Use Retrofit Timeout setting, retry fail request, display message related to.
 
 
-35.How do you implement caching with Retrofit?
--> Caching support in OkHTTP, which use to store chaching data in file 
--> Take file instance, and create Cache object with specified size
--> It uses file to store cache data along with custom size in MB
+35. How do you implement caching with Retrofit?
+-> Caching support in OkHttp, which is used to store cached data in a file 
+-> Take a file instance, and create a Cache object with a specified size
+-> It uses a file to store cache data along with a custom size in MB
+
 
 36. What is the purpose of the @Query annotation in Retrofit?
--> Passing Extra information in URL to Server such as get data from id
--> @Query annotation uses in function parameter which align to end of URL
--> Query annotation uses in GET Method 
+-> Passing Extra information in the URL to the server, such as getting data from an ID
+-> The @Query annotation is used on a function parameter that aligns with the end of the URL
+-> The @Query annotation is used in the GET Method 
 
 
 37. What are the main differences between Volley and Retrofit?
@@ -205,88 +207,88 @@ enque()
 
 
 40. What is the purpose of RESTful APIs, and how do you consume them in Android?
--> RESTful API design to use HTTP methods for CRUD operation, 
--> Consume them by making network request
+-> RESTful API design to use HTTP methods for CRUD operations 
+-> Consume them by making network requests
  
 
 Jetpack Compose (if experienced with Jetpack Compose)
 ========================================================
 
 41. What is Jetpack Compose, and how does it differ from traditional View-based development?
--> It is morden and declarative ui toolkit that simplifies ui development by using kotlin code insted of traditional XML
--> It allows UI build in composable function
+-> It is a modern and declarative ui toolkit that simplifies ui development by using kotlin code instead of traditional XML
+-> It allows UI to be built in composable functions
 
 
 42. How would you create a simple UI using Jetpack Compose?
--> By defining composable function and using composable UI function like Text(), Button()
+-> By defining a composable function and using composable UI functions like Text(), Button()
 
 
 43. Explain the concept of @Composable in Jetpack Compose.
--> Composable is Annotation in Jetpack compose which makes normal function to composable function
--> Such function use to define composable UI
+-> Composable is an annotation in Jetpack Compose which makes a normal function a composable function
+-> Such functions are used to define composable UI
 
 
 44. How do you manage state in Jetpack Compose?
--> By using remember function to store value across recomposition
+-> By using the remember function to store a value across recompositions
 -> By using ViewModel
 -> By using LiveData
 -> By using StateFlow
 
 
 45. What are remember and mutableStateOf, and when would you use them?
--> remember: function which store and retain compose state even after recompose
--> mutableStateOf: create state variable which change state to recompose ui
+-> remember: a function that stores and retains Compose state even after recomposition
+-> mutableStateOf: creates a state variable that changes state to recompose ui
 
 
-46.What are some advantages of using Jetpack Compose?
+46. What are some advantages of using Jetpack Compose?
 -> Declarative UI, Dynamic UI, Less complexity, ...
 
 
 47. How would you handle lists in Jetpack Compose?
--> LazyRow, LazyCol
+-> LazyRow, LazyColumn
 
 
 48. What are Modifiers in Jetpack Compose, and how are they used?
--> Modifier is allow modify the UI element, set size, padding, circle, click event etc
+-> A Modifier allows you to modify the UI element, set size, padding, shape, click event, etc
 
 
 49. How do you handle navigation in Jetpack Compose?
--> By NavHost and NavController, defines composable for navigating UI
+-> By NavHost and NavController, which define composables for navigating UI
 
 
 50. How do you use animations in Jetpack Compose?
--> it provides verias type of animation to state, like animateDpAsState(), animateVisibility()
+-> It provides various types of animation to state, like animateDpAsState(), animateVisibility()
 
 
 Database and Storage
 =====================
 
 51. Explain Room and its benefits over SQLite.
--> It is part of android jetpack library, use to store data locally
--> Room is abstract layer over SQLite, it is lightweight, build on top of SQLite
--> Room uses annotation to define Entities and Database singleton object
+-> It is part of the Android Jetpack library used to store data locally
+-> Room is an abstract layer over SQLite; it is lightweight and built on top of SQLite
+-> Room uses annotations to define Entities and a Database singleton object
 
 
 52. How would you define a one-to-many relationship in Room?
 
 
-53. What are Data Access Objects (DAO) in Room, and why are they important?
+53. What are Data Access Objects (DAOs) in Room, and why are they important?
 
 
 54. What are SharedPreferences, and when would you use them?
--> Use to store user preferances, it store data in key-value pair
--> It uses xml file to storr and xml tag same as string
+-> Use to store user preferences; it stores data in key-value pairs
+-> It uses an XML file to store data, and the XML tags are the same as strings
 
 
 55. How would you encrypt data stored in SharedPreferences?
 -> Use EncryptedSharedPreferences
--> It encrypt key and value using android keystore system
+-> It encrypts the key and value using the Android Keystore system
 
 
 56. What is the use of Content Providers?
 
 
-58. Explain how to use LiveData with Room database.
+58. Explain how to use LiveData with a Room database.
 
 
 Third-Party Libraries and Dependency Management
@@ -308,11 +310,11 @@ Third-Party Libraries and Dependency Management
 
 
 66. What is the benefit of using Gson or Moshi for JSON parsing?
--> Thse provides simple ways to parse data from json to kotlin object and vice-versa
+-> These provide simple ways to parse data from JSON to kotlin object and vice versa
 
 
 67. How would you use Retrofit and Moshi together in an Android app?
--> Define instance, pass it as converter to addConverterFactory()
+-> Define an instance, pass it as a converter to addConverterFactory()
 
 
 68. What is Lottie, and when would you use it in Android development?
@@ -324,16 +326,16 @@ Performance and Optimization
 ============================
 
 81. How would you improve the performance of an Android app?
--> Optimized UI layout, aboid memory leaks, minimum size images, lightweight background task, only required resources, proguard
+-> Optimized UI layout, avoid memory leaks, minimum-size images, lightweight background tasks, only required resources, ProGuard
 
 
 82. What are memory leaks, and how would you prevent them?
 
 
 83. How do you manage background tasks efficiently in Android?
--> WorkManager for Differable task
--> Coroutine for Lightweight Concurrancy
--> JobSchedular PeriodicTask
+-> WorkManager for deferrable tasks
+-> Coroutine for lightweight concurrency
+-> JobScheduler PeriodicTask
 
 84. What is APK size optimization, and how would you achieve it?
 
@@ -345,7 +347,7 @@ Performance and Optimization
 
 
 88. How do you handle offline scenarios in an Android app?
--> Room, share pref, WorkManager Sync data
+-> Room, shared preferences, WorkManager, sync data
 
 
 89. What is the role of vector graphics, and why should you use them in Android apps?
@@ -360,4 +362,4 @@ Performance and Optimization
 95. What is a BroadcastReceiver, and when would you use it?
 
 96. How do you handle push notifications in Android using Firebase Cloud Messaging (FCM)?
--> Setup firebase, USe FCMService, use token to send message to device
+-> Set up Firebase, USe FCMService, use a token to send a message to the device
