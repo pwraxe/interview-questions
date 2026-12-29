@@ -162,19 +162,39 @@ UI Design and Layouts
 
 Networking and APIs
 
-31. How would you make a network request using Retrofit?
--> Add Dependecy > Sync
--> Declare Methods in an interface
--> Declare Retrofit Object
+# 3. What is the difference between HTTP and HTTPS?
+ - HTTP:  Hypertext Transfer Protocol.
+ - HTTPS: Hypertext Transfer Protocol Secure.
+The main difference is security.
+- HTTP sends data without TLS encryption.
+- HTTPS uses TLS encryption to secure communication.
+- HTTPS protects sensitive information such as passwords, tokens and personal details.
+- HTTPS also helps verify the identity of the server.
+For Android applications, we should prefer HTTPS for API communication.
 
-Interface
-Retrofit Object
-create<Interface>()
-enque()
+
+31-A). How would you make a network request using Retrofit?  OR 
+31-B). What happens when an Android application makes an API call?
+Suppose we call a login API.
+The following steps take place:
+1. The user enters a username and password.
+2. The Android application creates an API request.
+3. Retrofit passes the request to OkHttp.
+4. OkHttp establishes a connection with the server.
+5. The request is sent over the network using HTTP/HTTPS.
+6. The backend processes the request.
+7. The server returns an HTTP response.
+8. Retrofit converts the response into the required Kotlin data class.
+9. Repository passes the result to ViewModel.
+10. ViewModel updates the UI using StateFlow or LiveData.
+
+login/Pass ---> Android Create API Request ----> Retrofit pass request to ---------> okhttp <--- establish connection -----> Send request to ----> Server by HTTP/HTTPS ---> Backend (process request) ---
+                                                                                                                                                                                                         |
+                                                                           VM update ui using stateFlow/LiveData <---- pass response to VM <---- Retrofit object conversion <--- return HTTP response <---
 
 
 32. What is OkHttp and why is it often used with Retrofit?
--> It is an HTTP client which supports HTTP, HTTP2 and WebSocket
+-> It is an HTTP client that supports HTTP, HTTPS/2, and WebSocket
 -> It is used to handle network requests
 -> It works on a worker thread so the main thread remains responsive
 -> We can use interceptors, authentication, logging as well
