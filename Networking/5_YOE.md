@@ -1,3 +1,17 @@
+#### 0. What is the difference between GET and POST?
+
+| GET |	POST |
+| --- | --- |
+|Mainly retrieves data |	Mainly submits data |
+|Parameters commonly passed in URL | Data commonly passed in request body |
+|Generally safe and idempotent | Not necessarily idempotent | 
+|Can be cached	| Not cached by default in typical usage | 
+|Should not modify server state |	Can create or modify server state |
+
+One important point: POST does not automatically mean secure. HTTPS is still required to protect request data.
+
+---
+
 #### 1. What is Retrofit?
 Retrofit is a type-safe HTTP client library for Android and Java developed by Square.
 
@@ -74,7 +88,7 @@ For Android applications, we should prefer HTTPS for API communication.
   - The server returns an HTTP response.
   - Retrofit converts the response into the required Kotlin data class.
   - The repository passes the result to the ViewModel.
-  - ViewModel updates the UI using StateFlow or LiveData.
+  - The ViewModel updates the UI using StateFlow or LiveData.
 
 ---
 
@@ -157,17 +171,135 @@ For example:
 - It is an HTTP client that supports HTTP, HTTPS/2, and WebSocket
 - It is used to handle network requests
 - It works on a worker thread so the main thread remains responsive
-- We can use interceptors, authentication, logging as well
+- We can use interceptors, authentication, and logging as well
 
 ---
 
-#### 10. Explain how you would manage background tasks and network calls using Kotlin Coroutines.
+#### 10. What is the difference between connect, read, and write timeouts?
+- Timeouts prevent an application from waiting indefinitely for a network operation.
+
+There are three important timeout types:
+| Timeout	| Meaning |
+| --- | --- |
+| Connect Timeout	| Maximum time to establish a connection with the server |
+| Read Timeout	| Maximum time to wait for response data |
+| Write Timeout	| Maximum time to send request data |
+
+```
+val client = OkHttpClient.Builder()
+    .connectTimeout(30, TimeUnit.SECONDS)
+    .readTimeout(30, TimeUnit.SECONDS)
+    .writeTimeout(30, TimeUnit.SECONDS)
+    .build()
+```
+
+
+---
+
+#### 19. What is Connection Pooling in OkHttp?
+- Connection pooling means reusing existing network connections instead of creating a new connection for every API request.
+- Suppose our application makes 10 API requests to the same server.
+- Without connection pooling, the application may need to establish multiple separate connections.
+- With connection pooling, OkHttp can reuse eligible existing connections.
+
+###### Benefits:
+- Reduces connection establishment overhead.
+- Improves API performance.
+- Reduces network resource usage.
+- Can reduce battery consumption.
+- OkHttp manages connection pooling automatically.
+
+--- 
+
+#### 20. What is the difference between execute() and enqueue() in OkHttp?
+- Both methods execute HTTP requests, but their execution models are different.
+
+| `execute()` | `enqueue()` |
+| ---- | ---- |
+| Synchronous execution. | Asynchronous execution. | 
+| Blocks the current thread until the response is received. | Executes the request in the background using OkHttp's dispatcher. |
+| Should not be executed on the Android main thread. | Delivers the result through callbacks. |
+
+Example:
+```
+// Synchronous
+val response = client.newCall(request).execute()
+```
+
+```
+// Asynchronous
+client.newCall(request).enqueue(
+    object: Callback {
+        override fun onFailure(call: Call, e: IOException) {}
+        override fun onResponse(call: Call,response: Response) {}
+    }
+)
+```
+
+---
+
+#### 21. What is the role of a Converter Factory in Retrofit?
+- A Converter Factory converts the response body into the required Kotlin or Java object.
+
+For example, the server returns:
+```
+{
+    "id": 1,
+    "name": "Akshay"
+}
+```
+
+Kotlin data class:
+```
+data class User(
+    val id: Int,
+    val name: String
+)
+```
+
+Retrofit uses a converter such as Gson, Moshi or Kotlin Serialization to convert JSON into the User object.
+Example: `.addConverterFactory(GsonConverterFactory.create())`
+
+---
+
+#### 22. What is the difference between Response and ResponseBody in Retrofit?
+
+- `Response<T>` provides access to the complete HTTP response, including:
+- HTTP status code.
+- Headers.
+- Success status.
+- Response body.
+
+`ResponseBody` represents the raw response content.
+
+Example:
+```
+@GET("users")
+suspend fun getUsers(): Response<List<User>>
+```
+
+Usage:
+```
+val response = apiService.getUsers()
+
+if (response.isSuccessful) {
+    val users = response.body()
+} else {
+    val error = response.errorBody()?.string()
+}
+```
+One important point: errorBody()?.string() consumes the response body, so don't read it more than once.
+---
+---
+
+
+#### 11. Explain how you would manage background tasks and network calls using Kotlin Coroutines.
 - Kotlin Coroutines provide different Dispatchers such as Main, IO, Default, Unconfined
 - Dispatcher.IO is used for network-related operations and any background task,
 
 ---
 
-#### 11. What are some strategies to handle slow network connections in Android apps?
+#### 12. What are some strategies to handle slow network connections in Android apps?
 - Show Loader, Use Retrofit Timeout setting, retry fail request, display message related to.
 
 ---
