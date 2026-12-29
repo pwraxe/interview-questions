@@ -1,4 +1,4 @@
-#### 31. What is Retrofit?
+#### 1. What is Retrofit?
 Retrofit is a type-safe HTTP client library for Android and Java developed by Square.
 
 It makes API integration easier by:
@@ -26,7 +26,7 @@ val users = apiService.getUsers()
 
 ---
 
-#### 32. What is OkHttp?
+#### 2. What is OkHttp?
 OkHttp is an HTTP client library that handles actual network communication.
 In simple terms: Retrofit defines what API we want to call, while OkHttp handles how the actual network request is executed.
 
@@ -51,7 +51,7 @@ It is responsible for:
 ---
 
 
-#### 33. What is the difference between HTTP and HTTPS?
+#### 3. What is the difference between HTTP and HTTPS?
  - HTTP:  Hypertext Transfer Protocol.
  - HTTPS: Hypertext Transfer Protocol Secure.
     - The main difference is security.
@@ -63,7 +63,7 @@ For Android applications, we should prefer HTTPS for API communication.
 
 --- 
 
-#### 34. How would you make a network request using Retrofit?  OR What happens when an Android application makes an API call?
+#### 4. How would you make a network request using Retrofit?  OR What happens when an Android application makes an API call?
 - Suppose we call a login API. The following steps take place:
   - The user enters a username and password.
   - The Android application creates an API request.
@@ -79,7 +79,7 @@ For Android applications, we should prefer HTTPS for API communication.
 ---
 
 
-#### 35). What is an idempotent API?
+#### 5). What is an idempotent API?
 An API is called idempotent if making the same request multiple times produces the same intended server-side effect as making it once.
 
 Examples:
@@ -94,7 +94,7 @@ This concept is especially important when implementing API retries.
 
 ---
 
-#### 36. What is an Interceptor in OkHttp?
+#### 6. What is an Interceptor in OkHttp?
  An interceptor allows us to monitor, modify or inspect HTTP requests and responses.
 For example, suppose every API requires an authorization token.
 Instead of adding the token manually to every API request, we can use an interceptor.
@@ -108,7 +108,7 @@ Now every request made through this client automatically includes the authorizat
 
 ---
 
-#### 37. What are the different types of OkHttp interceptors?
+#### 7. What are the different types of OkHttp interceptors?
 ##### 1. Application Interceptor
  - Added using addInterceptor().
  - Operates at the application level.
@@ -135,12 +135,12 @@ Interview tip: Remember that application interceptors run once per logical call,
 
 ----
 
-##### 38. What is an Authenticator in OkHttp?
+##### 8. What is an Authenticator in OkHttp?
 An Authenticator is used to handle authentication challenges, commonly HTTP 401 responses.
 
 For example:
 1. Android sends an API request with an access token.
-2. Server responds with 401 because the token has expired.
+2. The server responds with 401 because the token has expired.
 3. OkHttp Authenticator attempts to obtain a new access token.
 4. It retries the original request with the new token.
 
@@ -153,7 +153,7 @@ For example:
 
 ---
 
-#### 39. What is OkHttp and why is it often used with Retrofit?
+#### 9. What is OkHttp and why is it often used with Retrofit?
 - It is an HTTP client that supports HTTP, HTTPS/2, and WebSocket
 - It is used to handle network requests
 - It works on a worker thread so the main thread remains responsive
@@ -161,32 +161,32 @@ For example:
 
 ---
 
-#### 40. Explain how you would manage background tasks and network calls using Kotlin Coroutines.
+#### 10. Explain how you would manage background tasks and network calls using Kotlin Coroutines.
 - Kotlin Coroutines provide different Dispatchers such as Main, IO, Default, Unconfined
 - Dispatcher.IO is used for network-related operations and any background task,
 
 ---
 
-#### 41. What are some strategies to handle slow network connections in Android apps?
+#### 11. What are some strategies to handle slow network connections in Android apps?
 - Show Loader, Use Retrofit Timeout setting, retry fail request, display message related to.
 
 ---
 
-#### 42. How do you implement caching with Retrofit?
+#### 12. How do you implement caching with Retrofit?
 - Caching support in OkHttp, which is used to store cached data in a file 
-- Take a file instance, and create a Cache object with a specified size
+- Take a file instance and create a Cache object with a specified size
 - It uses a file to store cache data along with a custom size in MB
 
 ---
 
-#### 43. What is the purpose of the @Query annotation in Retrofit?
+#### 13. What is the purpose of the @Query annotation in Retrofit?
 - Passing Extra information in the URL to the server, such as getting data from an ID
 - The @Query annotation is used on a function parameter that aligns with the end of the URL
 - The @Query annotation is used in the GET Method 
 
 ---
 
-#### 44. What are the main differences between Volley and Retrofit?
+#### 14. What are the main differences between Volley and Retrofit?
 | Retrofit | Volley |
 | --- | --- |
 | Square | Google|
@@ -195,7 +195,7 @@ For example:
 
 ---
 
-#### 45. What is the purpose of RESTful APIs, and how do you consume them in Android?
+#### 15. What is the purpose of RESTful APIs, and how do you consume them in Android?
 -> RESTful API design to use HTTP methods for CRUD operations 
 -> Consume them by making network requests
  
